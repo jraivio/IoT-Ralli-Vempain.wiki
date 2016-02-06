@@ -10,9 +10,9 @@ as example 1st part of data is temperature 22°C and 2nd part humidity 36:
 
 `{"sensor":"temp_hum"}:[22.00,36.00]}`
 
-**json command formats:**
+**Controlling lights: **
 
-Controlling lights: note that pins 13-11 only supported
+note that pins 13-11 only supported
 
 e.g pin 12 on, not blinking: `{"command":"lights","data":[12,1,0]}`
 
@@ -57,10 +57,10 @@ DHT11:
 `{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`
 ## Robot control:
 
-Lights:  
+json for lights control:  
 `{"command":"lights","data":[<integer: arduino pin nr>,<integer: on=1, off=0>,<integer: blinking interval delay ms]}`
 
-Drive: 
+json for drive control: 
 `{"command":"drive","mdata":[<integer: 1= forward, 2 = backward, 3 = turn right, 4 turn left, 0 = stop>,<integer: speed range 0-255 (recommeded range 100-255)>, <integer: driving period ms>]}`
 # Hardware 
 ## Wiring diagram
