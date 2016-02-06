@@ -10,13 +10,13 @@ as example 1st part of data is temperature 22°C and 2nd part humidity 36:
 
 `{"sensor":"temp_hum"}:[22.00,36.00]}`
 
-**Controlling lights: **
+**Controlling lights:**
 
 note that pins 13-11 only supported
 
-e.g pin 12 on, not blinking: `{"command":"lights","data":[12,1,0]}`
+e.g pin 12 is _on_, not blinking: `{"command":"lights","data":[12,1,0]}`
 
-e.g pin 12 on, blinking with 500 ms delay: `{"command":"lights","data":[12,1,500]}`
+e.g pin 12 is _on_, blinking with 500 ms delay: `{"command":"lights","data":[12,1,500]}`
 
 **Controlling motor:**
 
