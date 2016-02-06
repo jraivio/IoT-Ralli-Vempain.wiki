@@ -4,8 +4,8 @@ TBD...
 ## Arduino - esp serial bridge
 ## json format
 ### Sensor format
-DHT 11 sensor reports:
-as example 1st part of data is temperature 22°C and 2nd part humidity 36: 
+DHT 11 sensor reports:/
+as example 1st part of data is temperature 22°C and 2nd part humidity 36:/ 
 `{"sensor":"temp_hum"}:[22.00,36.00]}`
 
 json command formats:
