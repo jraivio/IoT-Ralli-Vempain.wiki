@@ -1,8 +1,8 @@
-Welcome to the IoT-Ralli-Vempain wiki!
-TBD...
-# Interfaces
-## Arduino - esp serial bridge
-## json format
+# Welcome to the IoT-Ralli-Vempain wiki!
+
+## Interfaces
+### Arduino - esp serial bridge
+### json format
 ### Sensor format
 **DHT 11 sensor reports:**
 
@@ -51,26 +51,33 @@ Corresponding curl via esp-link:`#curl -i -X POST http://192.168.0.171/console/s
 e.g json format: `{"command":"drive","mdata":[1,150,500]}`
 
 Corresponding curl via esp-link:`#curl -i -X POST  http://192.168.0.171/console/send?text=%7B%22command%22%3A%22drive%22%2C%22mdata%22%3A%5B1%2C150%2C500%5D%7D`
-# API description
-## Sensor data:
+## API description
+### Sensor data:
 DHT11: 
 `{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`
-## Robot control:
+### Robot control:
 
 json for lights control:  
 `{"command":"lights","data":[<integer: arduino pin nr>,<integer: on=1, off=0>,<integer: blinking interval delay ms]}`
 
 json for drive control: 
 `{"command":"drive","mdata":[<integer: 1= forward, 2 = backward, 3 = turn right, 4 turn left, 0 = stop>,<integer: speed range 0-255 (recommeded range 100-255)>, <integer: driving period ms>]}`
-# Hardware 
-## Wiring diagram
-## HW selections
-### MCU: Arduino Mega2560
-### Wifi-bridge: ESP8266-01
-### Motor driver: L298N
-### Motors
-### Sensor: hc-sr04, measuring distance
-### Sensor: DHT11, measuring Temperature and Humidity
-## Arduino HW drivers
-## esp8266 firmware
-### esp-link
+## Hardware 
+### Wiring diagram
+### HW selections
+
+**MCU: Arduino Mega2560**
+
+**Wifi-bridge: ESP8266-01**
+
+**Motor driver: L298N**
+
+**DC Motors:**
+
+**Sensor: hc-sr04, measuring distance**
+
+**Sensor: DHT11, measuring Temperature and Humidity**
+
+### Arduino HW drivers
+### esp8266 firmware
+**esp-link**
