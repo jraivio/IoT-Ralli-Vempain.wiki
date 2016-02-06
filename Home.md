@@ -1,9 +1,8 @@
 # Welcome to the IoT-Ralli-Vempain wiki!
 
 ## Interfaces
-### Arduino - esp serial bridge
-### json format
-### Sensor format
+### Arduino - esp serial bridge (json format)
+
 **DHT 11 sensor reports:**
 
 as example 1st part of data is temperature 22°C and 2nd part humidity 36:
