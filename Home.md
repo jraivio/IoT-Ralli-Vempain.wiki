@@ -76,23 +76,3 @@ Examples:
  
 > as example: controlling motors, json string: `{"command":"drive","mdata":[1,150,500]}`    
 > the corresponding curl command:`#curl -i -X POST  http://192.168.0.171/console/send?text=%7B%22command%22%3A%22drive%22%2C%22mdata%22%3A%5B1%2C150%2C500%5D%7D`    
-
-## Hardware 
-### Wiring diagram
-### HW selections
-
-**MCU: Arduino Mega2560**
-
-**Wifi-bridge: ESP8266-01**
-
-**Motor driver: L298N**
-
-**DC Motors:**
-
-**Sensor: hc-sr04, measuring distance**
-
-**Sensor: DHT11, measuring Temperature and Humidity**
-
-### Arduino HW drivers
-### esp8266 firmware
-**esp-link**
