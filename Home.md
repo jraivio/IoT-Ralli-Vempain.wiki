@@ -37,8 +37,8 @@ _where course is forward, speed value is 150 and 500 ms driving period. The spee
 * More examples for robot mobility controlling:    
 > drive forward: `{"command":"drive","mdata":[1,100,500]}`    
 > drive backward: `{"command":"drive","mdata":[2,100,500]}`    
-> turn right, direction forward:`{"command":"drive","mdata":[1,100,500]}`    
-> turn left, direction forward:`{"command":"drive","mdata":[1,100,500]}`    
+> turn right, direction forward:`{"command":"drive","mdata":[3,100,500]}`    
+> turn left, direction forward:`{"command":"drive","mdata":[4,100,500]}`    
 > full stop:`{"command":"drive","mdata":[,,]}`    
 
 **JSON string format description:**    
