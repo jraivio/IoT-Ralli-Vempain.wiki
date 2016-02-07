@@ -7,48 +7,49 @@ Commmunication between esp8266 and Arduino is based on UART serial port.
 Arduino Mega Serial1 (pins D18-19) are connected to esp serial. The communication bridge is bidirectional.
 Arduino is sending json formated reports to the esp unit and receiving json formated data feed for robot controlling purposes.    
 
-Arduino is using json parser library
+This sample code is powered by json parser library by
 
  
 
 Arduino is receiving control commands through the esp-link specific serial console interface. The json strings
 
-**Examples of json string formats and usage**    
-1.1 DHT 11 sensor reports:   
+**Examples of json string formats and usage:**    
+* DHT 11 sensor reports:   
 > _as example 1st part of data is temperature 22°C and 2nd part humidity 36:_    
 `{"sensor":"temp_hum"}:[22.00,36.00]}`
 
-1.2 Controlling lights:   
+* Controlling lights:   
 > (note that pins 13-11 only supported)    
 e.g pin 12 is _on_, not blinking: `{"command":"lights","data":[12,1,0]}`    
 e.g pin 12 is _on_, blinking with 500 ms delay: `{"command":"lights","data":[12,1,500]}`    
 
-1.3 Controlling mobility:    
+* Controlling mobility:    
 > e.g json format: `{"command":"drive","mdata":[1,150,500]}`    
 _where course is forward, speed value is 150 and 500 ms driving period. The speed range 100 - 255 is recommended for this setup_    
 
-More examples for robot mobility controlling:    
+* More examples for robot mobility controlling:    
 > drive forward: `{"command":"drive","mdata":[1,100,500]}`    
 > drive backward: `{"command":"drive","mdata":[2,100,500]}`    
 > turn right, direction forward:`{"command":"drive","mdata":[1,100,500]}`    
 > turn left, direction forward:`{"command":"drive","mdata":[1,100,500]}`    
 > full stop:`{"command":"drive","mdata":[,,]}`    
 
-**1.4 JSON string format description:**    
-Sensor data formats:    
-_DHT11 reports:_    `{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`
+**JSON string format description:**    
 
-Controlling formats:     
-_Controlling lights:_    
+* Sensor data formats:    
+>_DHT11 reports:_    `{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`
+
+* Controlling formats:     
+>_Controlling lights:_    
 `{"command":"lights","data":[<integer: arduino pin nr>,<integer: on=1, off=0>,<integer: blinking interval delay ms]}`    
 _Controlling mobility:_    
 `{"command":"drive","mdata":[<integer: 1= forward, 2 = backward, 3 = turn right, 4 turn left, 0 = stop>,<integer: speed range 0-255 (recommeded range 100-255)>, <integer: driving period ms>]}`    
 
-### 3. http interface
-**3.1 Reading sensor data through the esp8266 serial bridge**   
+### 1.2 HTTP interface (esp8266-01, powered by esp-link firmware)
+**Reading Arduino sensor data from the esp8266 http interface**   
    
-The esp wifi unit is configured to bridge mode to bypass received serial events from arduino through the http port 23.   
-e.g: `<esp8266.hostname>:23`. The events can be received by listening the post 23 by e.g telnet.   
+The esp8266 wifi unit is configured to bridge mode to bypass received serial events from arduino through the http port 23.   
+> e.g: `<esp8266.hostname>:23`. The events can be received by listening the post 23 by e.g telnet.    
 
 control robot through the esp8266 by using http post 
 Controlling lights: `{"command":"lights","data":[12,1,0]}`
