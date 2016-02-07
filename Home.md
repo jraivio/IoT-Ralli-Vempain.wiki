@@ -1,16 +1,19 @@
 # Welcome to the IoT-Ralli-Vempain wiki!
 
 ## 1. Interfaces
-### 1.1 Arduino Mega2560 - esp8266 serial bridge (json format)    
+### 1.1 Arduino Mega2560 - esp8266 serial bridge (json string format)    
 
 Commmunication between esp8266 and Arduino is based on UART serial port.
-Arduino Mega Serial1 (pins) is connected to esp serial. The communication bridge is bidirectional.
-Arduino is sending json formated reports to the esp unit and receiving json formated data feed for robot controlling purposes.
+Arduino Mega Serial1 (pins D18-19) are connected to esp serial. The communication bridge is bidirectional.
+Arduino is sending json formated reports to the esp unit and receiving json formated data feed for robot controlling purposes.    
 
+Arduino is using json parser library
 
-The esp Wifi unit is configured to functioning as bridge mode to bypass serial events through the http port 23
+ 
 
-**Examples of json formats and usage**    
+Arduino is receiving control commands through the esp-link specific serial console interface. The json strings
+
+**Examples of json string formats and usage**    
 1.1 DHT 11 sensor reports:   
 > _as example 1st part of data is temperature 22°C and 2nd part humidity 36:_    
 `{"sensor":"temp_hum"}:[22.00,36.00]}`
@@ -31,18 +34,21 @@ More examples for robot mobility controlling:
 > turn left, direction forward:`{"command":"drive","mdata":[1,100,500]}`    
 > full stop:`{"command":"drive","mdata":[,,]}`    
 
-**2. JSON format description:**    
-2.1 Sensor data formats:    
+**1.4 JSON string format description:**    
+Sensor data formats:    
 _DHT11 reports:_    `{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`
 
-2.2 Controlling formats:     
+Controlling formats:     
 _Controlling lights:_    
 `{"command":"lights","data":[<integer: arduino pin nr>,<integer: on=1, off=0>,<integer: blinking interval delay ms]}`    
 _Controlling mobility:_    
 `{"command":"drive","mdata":[<integer: 1= forward, 2 = backward, 3 = turn right, 4 turn left, 0 = stop>,<integer: speed range 0-255 (recommeded range 100-255)>, <integer: driving period ms>]}`    
 
-### http interface
-**3. Reading sensor data through the esp8266 serial bridge**   
+### 3. http interface
+**3.1 Reading sensor data through the esp8266 serial bridge**   
+   
+The esp wifi unit is configured to bridge mode to bypass received serial events from arduino through the http port 23.   
+e.g: `<esp8266.hostname>:23`. The events can be received by listening the post 23 by e.g telnet.   
 
 control robot through the esp8266 by using http post 
 Controlling lights: `{"command":"lights","data":[12,1,0]}`
