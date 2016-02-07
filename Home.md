@@ -1,14 +1,21 @@
 # Welcome to the IoT-Ralli-Vempain wiki!
 
 ## 1. Interfaces
-### 1.1 Arduino Mega2560 - esp8266 serial bridge (json string format)    
+### 1.1 Arduino Mega2560 - esp8266 serial bridge 
 
 Commmunication between esp8266 and Arduino is based on UART serial port.
 Arduino Mega Serial1 (pins D18-19) are connected to esp serial. The communication bridge is bidirectional.
 Arduino is sending json formated reports to the esp unit and receiving json formated data feed for robot controlling purposes.    
 
-This sample code is powered by json parser library by
-
+This sample code is powered by json parser library by [Benoit Blanchon.](https://github.com/bblanchon/ArduinoJson)
+> `// Json parser lib `    
+> `// Copyright Benoit Blanchon 2014-2016`    
+> `// MIT License`    
+> `//`    
+> `// Arduino JSON library`     
+> `// https://github.com/bblanchon/ArduinoJson`    
+> `// If you like this project, please add a star!`    
+> `#include <ArduinoJson.h>`    
  
 
 Arduino is receiving control commands through the esp-link specific serial console interface. The json strings
