@@ -58,7 +58,7 @@ This http interface in this setup is located on the esp-wifi unit. The hardware 
 
 **Reading Arduino sensor data from the esp8266 http interface:**   
    
-The esp8266 wifi unit is configured to bridge mode to bypass received serial events from arduino through the http port 23.   
+The esp8266 wifi unit is configured to bridge mode to bypass received serial events from arduino through the tcp-ip port 23.   
 > e.g: `<esp8266.hostname>:23`. The events can be received by listening the post 23 by e.g telnet.    
 
 **Controlling robot through the esp8266 by using http post commands:**    
