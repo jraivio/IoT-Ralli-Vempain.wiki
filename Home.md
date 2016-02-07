@@ -7,7 +7,7 @@ Commmunication between esp8266 and Arduino is based on UART serial port.
 Arduino Mega Serial1 (pins D18-19) are connected to esp serial. The communication bridge is bidirectional.
 Arduino is sending json formated reports to the esp unit and receiving json formated data feed for robot controlling purposes.    
 
-This sample code is powered by json parser library by [Benoit Blanchon.](https://github.com/bblanchon/ArduinoJson)
+This sample code is powered by json string parser library by [Benoit Blanchon.](https://github.com/bblanchon/ArduinoJson)
 > `// Json parser lib `    
 > `// Copyright Benoit Blanchon 2014-2016`    
 > `// MIT License`    
@@ -18,7 +18,7 @@ This sample code is powered by json parser library by [Benoit Blanchon.](https:/
 > `#include <ArduinoJson.h>`    
  
 
-Arduino is receiving control commands through the esp-link specific serial console interface. The json strings
+
 
 **Examples of json string formats and usage:**    
 * DHT 11 sensor reports:   
@@ -52,23 +52,31 @@ _where course is forward, speed value is 150 and 500 ms driving period. The spee
 _Controlling mobility:_    
 `{"command":"drive","mdata":[<integer: 1= forward, 2 = backward, 3 = turn right, 4 turn left, 0 = stop>,<integer: speed range 0-255 (recommeded range 100-255)>, <integer: driving period ms>]}`    
 
-### 1.2 HTTP interface (esp8266-01, powered by esp-link firmware)
-**Reading Arduino sensor data from the esp8266 http interface**   
+### 1.2 HTTP interface 
+
+This http interface in this setup is located on the esp-wifi unit. The hardware is based on model esp8266-01. The esp firmware is powered by the [esp-link](https://github.com/jeelabs/esp-link).
+
+**Reading Arduino sensor data from the esp8266 http interface:**   
    
 The esp8266 wifi unit is configured to bridge mode to bypass received serial events from arduino through the http port 23.   
 > e.g: `<esp8266.hostname>:23`. The events can be received by listening the post 23 by e.g telnet.    
 
-control robot through the esp8266 by using http post 
-Controlling lights: `{"command":"lights","data":[12,1,0]}`
+**Controlling robot through the esp8266 by using http post commands:**    
 
-Corresponding curl via esp-link:`#curl -i -X POST http://192.168.0.171/console/send?text=%7B%22command%22%3A%22lights%22%2C%22data%22%3A%5B12%2C1%2C0%5D%7D`
+Arduino is receiving control commands through the esp-link specific serial console interface. The json strings need to be encoded to UTF-8 format. 
+> Description: `http://<esp.hostname>/console/send?text=<json string in UTF-8 format>`
 
-> UTF-8 encoder tool http://meyerweb.com/eric/tools/dencoder/
+UTF-8 encoders:
+> UTF-8 encoder tool: http://meyerweb.com/eric/tools/dencoder/
 
-**Controlling motor:**  
-e.g json format: `{"command":"drive","mdata":[1,150,500]}`
+Examples:    
 
-Corresponding curl via esp-link:`#curl -i -X POST  http://192.168.0.171/console/send?text=%7B%22command%22%3A%22drive%22%2C%22mdata%22%3A%5B1%2C150%2C500%5D%7D`
+> as example: controlling lights, json string: `{"command":"lights","data":[12,1,0]}`    
+> the corresponding curl command:`#curl -i -X POST http://192.168.0.171/console/send?text=%7B%22command%22%3A%22lights%22%2C%22data%22%3A%5B12%2C1%2C0%5D%7D`   
+ 
+> as example: controlling motors, json string: `{"command":"drive","mdata":[1,150,500]}`    
+> the corresponding curl command:`#curl -i -X POST  http://192.168.0.171/console/send?text=%7B%22command%22%3A%22drive%22%2C%22mdata%22%3A%5B1%2C150%2C500%5D%7D`    
+
 ## Hardware 
 ### Wiring diagram
 ### HW selections
