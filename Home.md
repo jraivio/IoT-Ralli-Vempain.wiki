@@ -4,8 +4,8 @@
 ### 1.1 Arduino Mega2560 - esp8266 serial bridge 
 
 Commmunication between esp8266 and Arduino is based on UART serial port.
-Arduino Mega Serial1 (pins D18-19) are connected to esp serial. The communication bridge is bidirectional.
-Arduino is sending json formated reports to the esp unit and receiving json formated data feed for robot controlling purposes.    
+Arduino Mega Serial1 (pins D18-19) are connected to esp UART serial port (pins UTXD-URXD). The communication bridge is bidirectional.
+Arduino is sending json formated reports to the esp unit and receiving the json formated data feed for robot controlling purposes.    
 
 This sample code is powered by json string parser library by [Benoit Blanchon.](https://github.com/bblanchon/ArduinoJson)
 > `// Json parser lib `    
