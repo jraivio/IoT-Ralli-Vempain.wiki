@@ -1,8 +1,16 @@
 # Welcome to the IoT-Ralli-Vempain wiki!
 
-## Interfaces
-### Arduino Mega2560 - esp8266 serial bridge (json format)
-**1. Examples of json formats and usage**    
+## 1. Interfaces
+### 1.1 Arduino Mega2560 - esp8266 serial bridge (json format)    
+
+Commmunication between esp8266 and Arduino is based on UART serial port.
+Arduino Mega Serial1 (pins) is connected to esp serial. The communication bridge is bidirectional.
+Arduino is sending json formated reports to the esp unit and receiving json formated data feed for robot controlling purposes.
+
+
+The esp Wifi unit is configured to functioning as bridge mode to bypass serial events through the http port 23
+
+**Examples of json formats and usage**    
 1.1 DHT 11 sensor reports:   
 > _as example 1st part of data is temperature 22°C and 2nd part humidity 36:_    
 `{"sensor":"temp_hum"}:[22.00,36.00]}`
@@ -24,16 +32,19 @@ More examples for robot mobility controlling:
 > full stop:`{"command":"drive","mdata":[,,]}`    
 
 **2. JSON format description:**    
-2.1 Sensor data:    
-DHT11 reports:`{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`
+2.1 Sensor data formats:    
+_DHT11 reports:_    `{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`
 
 2.2 Controlling formats:     
-Controlling lights:`{"command":"lights","data":[<integer: arduino pin nr>,<integer: on=1, off=0>,<integer: blinking interval delay ms]}`    
-Controlling mobility:`{"command":"drive","mdata":[<integer: 1= forward, 2 = backward, 3 = turn right, 4 turn left, 0 = stop>,<integer: speed range 0-255 (recommeded range 100-255)>, <integer: driving period ms>]}`    
+_Controlling lights:_    
+`{"command":"lights","data":[<integer: arduino pin nr>,<integer: on=1, off=0>,<integer: blinking interval delay ms]}`    
+_Controlling mobility:_    
+`{"command":"drive","mdata":[<integer: 1= forward, 2 = backward, 3 = turn right, 4 turn left, 0 = stop>,<integer: speed range 0-255 (recommeded range 100-255)>, <integer: driving period ms>]}`    
 
-## http interface
-### reading sensor data through the esp8266 serial bridge
-### control robot through the esp8266 by using http post 
+### http interface
+**3. Reading sensor data through the esp8266 serial bridge**   
+
+control robot through the esp8266 by using http post 
 Controlling lights: `{"command":"lights","data":[12,1,0]}`
 
 Corresponding curl via esp-link:`#curl -i -X POST http://192.168.0.171/console/send?text=%7B%22command%22%3A%22lights%22%2C%22data%22%3A%5B12%2C1%2C0%5D%7D`
