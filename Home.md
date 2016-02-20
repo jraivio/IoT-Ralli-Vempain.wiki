@@ -24,6 +24,8 @@ This sample code is powered by json string parser library by [Benoit Blanchon.](
 * DHT 11 sensor reports:   
 > _as example 1st part of data is temperature 22°C and 2nd part humidity 36:_    
 `{"sensor":"temp_hum"}:[22.00,36.00]}`
+* RFID sensor report:
+> _as example RFID card NUID number `{"sensor":"rfid"}:["99178202247"]}`
 
 * Controlling lights:   
 > (note that pins 13-11 only supported)    
@@ -44,7 +46,8 @@ _where course is forward, speed value is 150 and 500 ms driving period. The spee
 **JSON string format description:**    
 
 * Sensor data formats:    
->_DHT11 reports:_    `{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`
+>_DHT11 reports:_    `{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`     
+>_RFID reports:_ `{"sensor":"rfid"}:["<string: DEC value>"]}`
 
 * Controlling formats:     
 >_Controlling lights:_    
