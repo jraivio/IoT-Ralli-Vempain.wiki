@@ -8,24 +8,24 @@ Arduino Mega Serial1 (pins D18-19) are connected to esp UART serial port (pins U
 Arduino is sending json formated reports to the esp unit and receiving the json formated data feed for robot controlling purposes.    
 
 This sample code is powered by json string parser library by [Benoit Blanchon.](https://github.com/bblanchon/ArduinoJson)
-> `// Json parser lib `    
-> `// Copyright Benoit Blanchon 2014-2016`    
-> `// MIT License`    
-> `//`    
-> `// Arduino JSON library`     
-> `// https://github.com/bblanchon/ArduinoJson`    
-> `// If you like this project, please add a star!`    
+> `Json parser lib `    
+> `Copyright Benoit Blanchon 2014-2016, MIT License`      
+> `Arduino JSON library: https://github.com/bblanchon/ArduinoJson`       
 > `#include <ArduinoJson.h>`    
  
 
 
 
 **Examples of json string formats and usage:**    
-* DHT 11 sensor reports:   
-> _as example 1st part of data is temperature 22°C and 2nd part humidity 36:_    
-`{"sensor":"temp_hum"}:[22.00,36.00]}`
-* RFID sensor report:
-> _as example RFID card NUID number `{"sensor":"rfid"}:["99178202247"]}`
+* DHT 11 sensor reports:
+_as example 1st part of data is temperature 22°C and 2nd part humidity 36:_`{"sensor":"temp_hum"}:[22.00,36.00]}` 
+* RFID sensor report:   
+_as example RFID card NUID number:_`{"sensor":"rfid"}:["99178202247"]}`    
+* Distance sensor report:   
+_as example 20 cm distance has measured:_`{"sensor":"distance"}:[20]}`       
+* Edge sensor report:   
+> _as example left sensor has hit the edge:_`{"sensor":"edge"}:[1,0]}`     
+
 
 * Controlling lights:   
 > (note that pins 13-11 only supported)    
