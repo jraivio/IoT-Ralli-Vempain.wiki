@@ -21,42 +21,46 @@ This sample code is powered by json string parser library by [Benoit Blanchon.](
 **Sensors:**   
 
 * DHT 11 sensor report:    
-`{"sensor":"temp_hum"}:[22.00,36.00]}`_> e.g. 1st part of data is temperature 22°C and 2nd part humidity 36_   
+`{"sensor":"temp_hum"}:[22.00,36.00]}`_-> e.g. 1st part of data is temperature 22°C and 2nd part humidity 36_   
 
 * RFID sensor report:   
-`{"sensor":"rfid"}:["99178202247"]}`_> e.g RFID card NUID number:_    
+`{"sensor":"rfid"}:["99178202247"]}`_-> e.g RFID card NUID number:_    
 
 * Distance sensor report:   
-`{"sensor":"distance"}:[20]}`_> e.g 20 cm distance has measured:_    
+`{"sensor":"distance"}:[20]}`_-> e.g 20 cm distance has measured:_    
 
 * Edge sensor report:   
-`{"sensor":"edge"}:[1,0]}`_> e.g left sensor has hit the edge:_     
+`{"sensor":"edge"}:[1,0]}`_-> e.g left sensor has hit the edge:_     
 
 **Controlling:**  
 
 
 * Controlling lights: _(note that pins 13-11 only supported)_    
-`{"command":"lights","data":[12,1,0]}`_> e.g pin 12 is _on, not blinking:_    
-`{"command":"lights","data":[12,1,500]}`_> e.g pin 12 is _on, blinking with 500 ms delay:_    
+`{"command":"lights","data":[12,1,0]}`_-> e.g pin 12 is _on, not blinking:_    
+`{"command":"lights","data":[12,1,500]}`_-> e.g pin 12 is _on, blinking with 500 ms delay:_    
 
 * Controlling mobility:    
-`{"command":"drive","mdata":[1,150,500]}`_> e.g json format:_     
+`{"command":"drive","mdata":[1,150,500]}`_-> e.g json format:_     
 _where course is forward, speed value is 150 and 500 ms driving period. The speed range 100 - 255 is recommended for this setup_    
 
 * More examples for robot mobility controlling:    
-`{"command":"drive","mdata":[1,100,500]}`_> drive forward:_     
-`{"command":"drive","mdata":[2,100,500]}`_> drive backward:_    
-`{"command":"drive","mdata":[3,100,500]}`_> turn right, direction forward:_    
-`{"command":"drive","mdata":[4,100,500]}`_> turn left, direction forward:_    
-`{"command":"drive","mdata":[,,]}`_> full stop:_    
+`{"command":"drive","mdata":[1,100,500]}`_-> drive forward:_     
+`{"command":"drive","mdata":[2,100,500]}`_-> drive backward:_    
+`{"command":"drive","mdata":[3,100,500]}`_-> turn right, direction forward:_    
+`{"command":"drive","mdata":[4,100,500]}`_-> turn left, direction forward:_    
+`{"command":"drive","mdata":[,,]}`_-> full stop:_    
 
 **JSON string format description:**    
 
 * Sensor data formats:    
-_DHT11 reports:_    `{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`     
-_RFID reports:_ `{"sensor":"rfid"}:["<string: DEC value>"]}`   
-_Edge reports:_ `{"sensor":"edge"}:[<integer: left value 1/0>, <integer: right value 1/0>]}`  
-_Distance reports:_ `{"sensor":"distance"}:[<integer: distance in centimeters, max value 51 cm]}`   
+_DHT11 reports:_    
+`{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`     
+_RFID reports:_    
+`{"sensor":"rfid"}:["<string: DEC value>"]}`   
+_Edge reports:_     
+`{"sensor":"edge"}:[<integer: left value 1/0>, <integer: right value 1/0>]}`  
+_Distance reports:_     
+`{"sensor":"distance"}:[<integer: distance in centimeters, max value 51 cm]}`   
 
 * Controlling formats:     
 _Controlling lights:_    
