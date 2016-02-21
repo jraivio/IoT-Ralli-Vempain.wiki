@@ -54,7 +54,9 @@ _full stop:_`{"command":"drive","mdata":[,,]}`
 
 * Sensor data formats:    
 _DHT11 reports:_    `{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`     
-_RFID reports:_ `{"sensor":"rfid"}:["<string: DEC value>"]}`
+_RFID reports:_ `{"sensor":"rfid"}:["<string: DEC value>"]}`   
+_Edge reports:_ `{"sensor":"edge"}:[<integer: left value 1/0>, <integer: right value 1/0>]}`  
+_Distance reports:_ `{"sensor":"distance"}:[<integer: distance in centimeters, max value 51 cm]}`   
 
 * Controlling formats:     
 _Controlling lights:_    
@@ -74,7 +76,8 @@ _e.g: `<esp8266.hostname>:23`. The events can be received by listening the post 
 **Controlling robot through the esp8266 by using http post commands:**    
 
 Arduino is receiving control commands through the esp-link specific serial console interface. The json strings need to be encoded to UTF-8 format.   
-_Description:_ `http://<esp.hostname>/console/send?text=<json string in UTF-8 format>`
+
+* Description: `http://<esp.hostname>/console/send?text=<json string in UTF-8 format>`
 
 UTF-8 encoders:
 > UTF-8 encoder tool: http://meyerweb.com/eric/tools/dencoder/
