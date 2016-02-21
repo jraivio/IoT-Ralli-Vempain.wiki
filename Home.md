@@ -17,40 +17,47 @@ This sample code is powered by json string parser library by [Benoit Blanchon.](
 
 
 **Examples of json string formats and usage:**    
-* DHT 11 sensor reports:
-_as example 1st part of data is temperature 22°C and 2nd part humidity 36:_`{"sensor":"temp_hum"}:[22.00,36.00]}` 
+
+**Sensors:**   
+
+* DHT 11 sensor report:    
+_e.g. 1st part of data is temperature 22°C and 2nd part humidity 36:_`{"sensor":"temp_hum"}:[22.00,36.00]}`   
+
 * RFID sensor report:   
-_as example RFID card NUID number:_`{"sensor":"rfid"}:["99178202247"]}`    
+_e.g RFID card NUID number:_`{"sensor":"rfid"}:["99178202247"]}`   
+
 * Distance sensor report:   
-_as example 20 cm distance has measured:_`{"sensor":"distance"}:[20]}`       
+_e.g 20 cm distance has measured:_`{"sensor":"distance"}:[20]}`    
+
 * Edge sensor report:   
-> _as example left sensor has hit the edge:_`{"sensor":"edge"}:[1,0]}`     
+_e.g left sensor has hit the edge:_`{"sensor":"edge"}:[1,0]}`     
+
+**Controlling:**  
 
 
-* Controlling lights:   
-> (note that pins 13-11 only supported)    
-e.g pin 12 is _on_, not blinking: `{"command":"lights","data":[12,1,0]}`    
-e.g pin 12 is _on_, blinking with 500 ms delay: `{"command":"lights","data":[12,1,500]}`    
+* Controlling lights: _(note that pins 13-11 only supported)_    
+_e.g pin 12 is _on, not blinking:_ `{"command":"lights","data":[12,1,0]}`    
+_e.g pin 12 is _on, blinking with 500 ms delay:_ `{"command":"lights","data":[12,1,500]}`    
 
 * Controlling mobility:    
-> e.g json format: `{"command":"drive","mdata":[1,150,500]}`    
+_e.g json format:_ `{"command":"drive","mdata":[1,150,500]}`    
 _where course is forward, speed value is 150 and 500 ms driving period. The speed range 100 - 255 is recommended for this setup_    
 
 * More examples for robot mobility controlling:    
-> drive forward: `{"command":"drive","mdata":[1,100,500]}`    
-> drive backward: `{"command":"drive","mdata":[2,100,500]}`    
-> turn right, direction forward:`{"command":"drive","mdata":[3,100,500]}`    
-> turn left, direction forward:`{"command":"drive","mdata":[4,100,500]}`    
-> full stop:`{"command":"drive","mdata":[,,]}`    
+_drive forward:_ `{"command":"drive","mdata":[1,100,500]}`    
+_drive backward:_ `{"command":"drive","mdata":[2,100,500]}`    
+_turn right, direction forward:_`{"command":"drive","mdata":[3,100,500]}`    
+_turn left, direction forward:_`{"command":"drive","mdata":[4,100,500]}`    
+_full stop:_`{"command":"drive","mdata":[,,]}`    
 
 **JSON string format description:**    
 
 * Sensor data formats:    
->_DHT11 reports:_    `{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`     
->_RFID reports:_ `{"sensor":"rfid"}:["<string: DEC value>"]}`
+_DHT11 reports:_    `{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`     
+_RFID reports:_ `{"sensor":"rfid"}:["<string: DEC value>"]}`
 
 * Controlling formats:     
->_Controlling lights:_    
+_Controlling lights:_    
 `{"command":"lights","data":[<integer: arduino pin nr>,<integer: on=1, off=0>,<integer: blinking interval delay ms]}`    
 _Controlling mobility:_    
 `{"command":"drive","mdata":[<integer: 1= forward, 2 = backward, 3 = turn right, 4 turn left, 0 = stop>,<integer: speed range 0-255 (recommeded range 100-255)>, <integer: driving period ms>]}`    
@@ -62,12 +69,12 @@ This http interface in this setup is located on the esp-wifi unit. The hardware 
 **Reading Arduino sensor data from the esp8266 http interface:**   
    
 The esp8266 wifi unit is configured to bridge mode to bypass received serial events from arduino through the tcp-ip port 23.   
-> e.g: `<esp8266.hostname>:23`. The events can be received by listening the post 23 by e.g telnet.    
+_e.g: `<esp8266.hostname>:23`. The events can be received by listening the post 23 by e.g telnet._    
 
 **Controlling robot through the esp8266 by using http post commands:**    
 
-Arduino is receiving control commands through the esp-link specific serial console interface. The json strings need to be encoded to UTF-8 format. 
-> Description: `http://<esp.hostname>/console/send?text=<json string in UTF-8 format>`
+Arduino is receiving control commands through the esp-link specific serial console interface. The json strings need to be encoded to UTF-8 format.   
+_Description:_ `http://<esp.hostname>/console/send?text=<json string in UTF-8 format>`
 
 UTF-8 encoders:
 > UTF-8 encoder tool: http://meyerweb.com/eric/tools/dencoder/
