@@ -21,34 +21,34 @@ This sample code is powered by json string parser library by [Benoit Blanchon.](
 **Sensors:**   
 
 * DHT 11 sensor report:    
-_e.g. 1st part of data is temperature 22°C and 2nd part humidity 36:_`{"sensor":"temp_hum"}:[22.00,36.00]}`   
+`{"sensor":"temp_hum"}:[22.00,36.00]}`_> e.g. 1st part of data is temperature 22°C and 2nd part humidity 36_   
 
 * RFID sensor report:   
-_e.g RFID card NUID number:_`{"sensor":"rfid"}:["99178202247"]}`   
+`{"sensor":"rfid"}:["99178202247"]}`_> e.g RFID card NUID number:_    
 
 * Distance sensor report:   
-_e.g 20 cm distance has measured:_`{"sensor":"distance"}:[20]}`    
+`{"sensor":"distance"}:[20]}`_> e.g 20 cm distance has measured:_    
 
 * Edge sensor report:   
-_e.g left sensor has hit the edge:_`{"sensor":"edge"}:[1,0]}`     
+`{"sensor":"edge"}:[1,0]}`_> e.g left sensor has hit the edge:_     
 
 **Controlling:**  
 
 
 * Controlling lights: _(note that pins 13-11 only supported)_    
-_e.g pin 12 is _on, not blinking:_ `{"command":"lights","data":[12,1,0]}`    
-_e.g pin 12 is _on, blinking with 500 ms delay:_ `{"command":"lights","data":[12,1,500]}`    
+`{"command":"lights","data":[12,1,0]}`_> e.g pin 12 is _on, not blinking:_    
+`{"command":"lights","data":[12,1,500]}`_> e.g pin 12 is _on, blinking with 500 ms delay:_    
 
 * Controlling mobility:    
-_e.g json format:_ `{"command":"drive","mdata":[1,150,500]}`    
+`{"command":"drive","mdata":[1,150,500]}`_> e.g json format:_     
 _where course is forward, speed value is 150 and 500 ms driving period. The speed range 100 - 255 is recommended for this setup_    
 
 * More examples for robot mobility controlling:    
-_drive forward:_ `{"command":"drive","mdata":[1,100,500]}`    
-_drive backward:_ `{"command":"drive","mdata":[2,100,500]}`    
-_turn right, direction forward:_`{"command":"drive","mdata":[3,100,500]}`    
-_turn left, direction forward:_`{"command":"drive","mdata":[4,100,500]}`    
-_full stop:_`{"command":"drive","mdata":[,,]}`    
+`{"command":"drive","mdata":[1,100,500]}`_> drive forward:_     
+`{"command":"drive","mdata":[2,100,500]}`_> drive backward:_    
+`{"command":"drive","mdata":[3,100,500]}`_> turn right, direction forward:_    
+`{"command":"drive","mdata":[4,100,500]}`_> turn left, direction forward:_    
+`{"command":"drive","mdata":[,,]}`_> full stop:_    
 
 **JSON string format description:**    
 
