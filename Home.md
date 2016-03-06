@@ -21,16 +21,16 @@ This sample code is powered by json string parser library by [Benoit Blanchon.](
 **Sensors:**   
 
 * DHT 11 sensor report:    
-`{"sensor":"temp_hum"}:[22.00,36.00]}`_-> e.g. 1st part of data is temperature 22°C and 2nd part humidity 36_   
+`{"sensor":"temp_hum","time":"2000/1/1:4:28:32"}:[22.00,36.00]}`_-> e.g. 1st part of data is temperature 22°C and 2nd part humidity 36_   
 
 * RFID sensor report:   
 `{"sensor":"rfid"}:["99178202247"]}`_-> e.g RFID card NUID number:_    
 
 * Distance sensor report:   
-`{"sensor":"distance"}:[20]}`_-> e.g 20 cm distance has measured:_    
+`{"sensor":"distance","time":"2000/1/1:4:28:32"}:[20]}`_-> e.g 20 cm distance has measured:_    
 
 * Edge sensor report:   
-`{"sensor":"edge"}:[1,0]}`_-> e.g left sensor has hit the edge:_     
+`{"sensor":"edge","time":"2000/1/1:4:28:32"}:[1,0]}`_-> e.g left sensor has hit the edge:_     
 
 **Controlling:**  
 
@@ -54,13 +54,13 @@ _where course is forward, speed value is 150 and 500 ms driving period. The spee
 
 * Sensor data formats:    
 _DHT11 reports:_    
-`{"sensor":"temp_hum"}:[<integer: temperature celcius>,<integer: humidity>]}`     
+`{"sensor":"temp_hum","time":"[format YYYY/M/D:H:M:S]"}:[<integer: temperature celcius>,<integer: humidity>]}` 
 _RFID reports:_    
 `{"sensor":"rfid"}:["<string: DEC value>"]}`   
 _Edge reports:_     
-`{"sensor":"edge"}:[<integer: left value 1/0>, <integer: right value 1/0>]}`  
+`{"sensor":"edge""time":"[format YYYY/M/D:H:M:S]"}:[<integer: left value 1/0>, <integer: right value 1/0>]}`  
 _Distance reports:_     
-`{"sensor":"distance"}:[<integer: distance in centimeters, max value 51 cm]}`   
+`{"sensor":"distance""time":"[format YYYY/M/D:H:M:S]"}:[<integer: distance in centimeters, max value 51 cm]}`   
 
 * Controlling formats:     
 _Controlling lights:_    
