@@ -83,16 +83,13 @@ Arduino is receiving control commands through the esp-link specific serial conso
 
 * Description: `http://<esp.hostname>/console/send?text=<json string in UTF-8 format>`
 
-UTF-8 encoders:
-> http://meyerweb.com/eric/tools/dencoder/   
-> http://www.cafewebmaster.com/online_tools/utf8_encode    
-> https://mothereff.in/utf-8    
+UTF-8 encoders: 
 > w3schools: http://www.w3schools.com/tags/ref_urlencode.asp   
 
 Examples:    
 
-> as example: controlling lights, json string: `{"command":"lights",data:[12,1,0]}`    
+> as example: controlling lights, json string: `{"command":"lights","data":[12,1,0]}`    
 > the corresponding curl command:`#curl -i -X POST http://192.168.0.171/console/send?text=%7B%22command%22%3A%22lights%22%2Cdata%3A%5B12%2C1%2C0%5D%7D`   
  
-> as example: controlling motors, json string: `{"command":"drive",mdata:[1,150,500]}`    
-> the corresponding curl command:`#curl -i -X POST  http://192.168.0.171/console/send?text=%7B%22command%22%3A%22drive%22%2Cmdata%3A%5B1%2C150%2C500%5D%7D`    
+> as example: controlling motors, json string: `{"command":"drive","mdata":[1,150,500]}`    
+> the corresponding curl command:`#curl -i -X POST  http://192.168.0.171/console/send?text=%7B%22command%22%3A%22drive%22%2C%22mdata%22%3A%5B1%2C150%2C500%5D%7D`    
