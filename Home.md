@@ -36,19 +36,19 @@ This sample code is powered by json string parser library by [Benoit Blanchon.](
 
 
 * Controlling lights: _(note that pins 13-11 only supported)_    
-`{"command":"lights",data:[12,1,0]}`_-> e.g pin 12 is _on, not blinking:_    
-`{"command":"lights",data:[12,1,500]}`_-> e.g pin 12 is _on, blinking with 500 ms delay:_    
+`{"command":"lights","data":[12,1,0]}`_-> e.g pin 12 is _on, not blinking:_    
+`{"command":"lights","data":[12,1,500]}`_-> e.g pin 12 is _on, blinking with 500 ms delay:_    
 
 * Controlling mobility:    
-`{"command":"drive",mdata:[1,150,500]}`_-> e.g json format:_     
+`{"command":"drive","mdata":[1,150,500]}`_-> e.g json format:_     
 _where course is forward, speed value is 150 and 500 ms driving period. The speed range 100 - 255 is recommended for this setup_    
 
 * More examples for robot mobility controlling:    
-`{"command":"drive",mdata:[1,100,500]}`_-> drive forward:_     
-`{"command":"drive",mdata:[2,100,500]}`_-> drive backward:_    
-`{"command":"drive",mdata:[3,100,500]}`_-> turn right, direction forward:_    
-`{"command":"drive",mdata:[4,100,500]}`_-> turn left, direction forward:_    
-`{"command":"drive",mdata:[,,]}`_-> full stop:_    
+`{"command":"drive","mdata":[1,100,500]}`_-> drive forward:_     
+`{"command":"drive","mdata":[2,100,500]}`_-> drive backward:_    
+`{"command":"drive","mdata":[3,100,500]}`_-> turn right, direction forward:_    
+`{"command":"drive","mdata":[4,100,500]}`_-> turn left, direction forward:_    
+`{"command":"drive","mdata":[,,]}`_-> full stop:_    
 
 **JSON string format description:**    
 
@@ -64,9 +64,9 @@ _Distance reports:_
 
 * Controlling formats:     
 _Controlling lights:_    
-`{"command":"lights",data:[<integer: arduino pin nr>,<integer: on=1, off=0>,<integer: blinking interval delay ms]}`    
+`{"command":"lights","data":[<integer: arduino pin nr>,<integer: on=1, off=0>,<integer: blinking interval delay ms]}`    
 _Controlling mobility:_    
-`{"command":"drive",mdata:[<integer: 1= forward, 2 = backward, 3 = turn right, 4 turn left, 0 = stop>,<integer: speed range 0-255 (recommeded range 100-255)>, <integer: driving period ms>]}`    
+`{"command":"drive","mdata":[<integer: 1= forward, 2 = backward, 3 = turn right, 4 turn left, 0 = stop>,<integer: speed range 0-255 (recommeded range 100-255)>, <integer: driving period ms>]}`    
 
 ### 1.2 HTTP interface 
 
@@ -84,7 +84,10 @@ Arduino is receiving control commands through the esp-link specific serial conso
 * Description: `http://<esp.hostname>/console/send?text=<json string in UTF-8 format>`
 
 UTF-8 encoders:
-> UTF-8 encoder tool: http://meyerweb.com/eric/tools/dencoder/
+> http://meyerweb.com/eric/tools/dencoder/   
+> http://www.cafewebmaster.com/online_tools/utf8_encode    
+> https://mothereff.in/utf-8    
+> w3schools: http://www.w3schools.com/tags/ref_urlencode.asp   
 
 Examples:    
 
